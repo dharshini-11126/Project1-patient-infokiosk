@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Case-Taking Software</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef4f8;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+h1 {
+    color: #087f8c;
+    text-align: center;
+}
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+button {
+    background: #087f8c;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 18px;
+    cursor: pointer;
+}
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e7f8f1;
+    overflow-wrap: anywhere;
+}
+@media print {
+    form, .actions {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Patient Case-Taking Software</h1>
+<p>Digital Patient Case Recording System</p>
+
+<form id="patientForm">
+
+<label>Patient Name</label>
+<input id="name" required>
+
+<label>Age</label>
+<input id="age" type="number" min="0" max="120" required>
+
+<label>Gender</label>
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Symptoms</label>
+<textarea id="symptoms" required></textarea>
+
+<label>Medical History</label>
+<textarea id="history"></textarea>
+
+<label>Medicine Allergies</label>
+<textarea id="allergies"></textarea>
+
+<button type="submit">Generate Case Summary</button>
+</form>
+
+<div id="result" aria-live="polite"></div>
+
+<div class="actions">
+<button type="button" id="printButton">
+Print / Save as PDF
+</button>
+</div>
+
+</div>
+
+<script>
+const form = document.getElementById("patientForm");
+const result = document.getElementById("result");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const fields = [
+        ["Patient Name", "name"],
+        ["Age", "age"],
+        ["Gender", "gender"],
+        ["Symptoms", "symptoms"],
+        ["Medical History", "history"],
+        ["Medicine Allergies", "allergies"]
+    ];
+
+    result.replaceChildren();
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Patient Case Summary";
+    result.appendChild(heading);
+
+    fields.forEach(function(field) {
+        const p = document.createElement("p");
+        const label = document.createElement("strong");
+
+        label.textContent = field[0] + ": ";
+        p.appendChild(label);
+
+        p.appendChild(document.createTextNode(
+            document.getElementById(field[1]).value || "Not provided"
+        ));
+
+        result.appendChild(p);
+    });
+
+    const note = document.createElement("p");
+    note.textContent =
+        "Demo only. A qualified healthcare professional must review the case.";
+    result.appendChild(note);
+});
+
+document.getElementById("printButton").addEventListener("click", function() {
+    if (!result.querySelector("h2")) {
+        alert("Generate the case summary first.");
+        return;
+    }
+    window.print();
+});
+</script>
+
+</body>
+</html>
